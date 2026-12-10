@@ -1,0 +1,11 @@
+opencv-python
+pygame
+SpeechRecognition
+Pillow
+picamera2
+luma.lcd
+gpiozero
+lgpio
+gTTS
+openai
+python-dotenv
