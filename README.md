@@ -6,7 +6,7 @@ An AI-powered indoor autonomous navigation and human-robot interaction (HRI) pla
 
 ## Key Features
 - **Voice-Controlled Navigation:** Uses a USB microphone and Google Speech Recognition (`en-IN`) to parse natural commands (e.g., *"Go to kitchen"*, *"Find my bottle"*) and navigate using coordinates stored in `room_map.json`.
-- **Two-Stage AI Object Detection:** Scans $360^\circ$ ($45^\circ$ increments) with a Raspberry Pi Camera (`640x480`) and queries **Gemini 2.5 Flash** using a double-confirmation protocol to eliminate false positives (**96% accuracy** in good lighting).
+- **Two-Stage AI Object Detection:** Scans 360 degrees (45-degree increments) with a Raspberry Pi Camera (`640x480`) and queries **Gemini 2.5 Flash** using a double-confirmation protocol to eliminate false positives (**96% accuracy** in good lighting).
 - **Multi-Sensor Obstacle Avoidance:** Three **HC-SR04** ultrasonic sensors (Center, Left, Right) provide directional awareness and autonomous detour pathing (**96% avoidance success rate**).
 - **Expressive LCD HRI:** A 3.5-inch **ILI9486 SPI TFT LCD** renders real-time animated expressions (`idle`, `listening`, `thinking`, `detecting`, `moving`, `happy`) on a dedicated daemon thread.
 - **2D Simulation Dashboard:** Includes a custom 2D room simulation interface for testing navigation trajectories, live ultrasonic sensor distances, and obstacle avoidance logs prior to hardware deployment.
@@ -28,6 +28,22 @@ An AI-powered indoor autonomous navigation and human-robot interaction (HRI) pla
 
 ## Setup & Installation
 1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/Cherukur-Eswar-Rao/Smart-autonomous-Robotic-ai-system-SARAS.git](https://github.com/Cherukur-Eswar-Rao/Smart-autonomous-Robotic-ai-system-SARAS.git)
-   cd Smart-autonomous-Robotic-ai-system-SARAS
+   `git clone [https://github.com/Cherukur-Eswar-Rao/Smart-autonomous-Robotic-ai-system-SARAS.git](https://github.com/Cherukur-Eswar-Rao/Smart-autonomous-Robotic-ai-system-SARAS.git)`
+   `cd Smart-autonomous-Robotic-ai-system-SARAS`
+
+2. **Install dependencies:**
+   `pip install -r requirements.txt`
+
+3. **Configure environment variables:**
+   `export PUTER_TOKEN="your_api_token_here"`
+
+4. **Run the system:**
+   `python3 main.py`
+
+---
+
+## Active Development Roadmap
+- [ ] Upgrade dead-reckoning navigation with optical wheel encoders for closed-loop odometry
+- [ ] Add local edge-vision fallback (OpenCV / lightweight object detection) when network latency spikes
+- [ ] Expand the 2D simulation interface to stream live WebSocket telemetry from the physical Raspberry Pi
+- [ ] Refactor monolithic control loop into modular Python packages (`navigation/`, `vision/`, `hardware/`)
